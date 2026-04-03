@@ -1,0 +1,233 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+abstract class PostalAddress {
+    + {abstract} index : String
+    + country : String
+    
+    # {abstract} GenerateFullAddress() : String
+    + ToString() : String
+}
+
+enum SubjectRfType {
+    Republic = "Республика"
+    Krai = "Край"
+    Oblast = "Область"
+    FederalCity = "Город федерального значения"
+    AutonomousOblast = "Автономная область"
+    AutonomousOkrug = "Автономный округ"
+    FederalTerritory = "Федеральная территория"
+}
+
+enum MunicipalityType {
+    MunicipalDistrict = "Муниципальный район"
+    MunicipalOkrug = "Муниципальный округ"
+    UrbanOkrug = "Городской округ"
+    UrbanOkrugWithDivision = "Городской округ с внутригородским делением"
+    IntracityTerritory = "Внутригородская территория города федерального значения"
+}
+
+enum SettlementType {
+    UrbanSettlement = "Городское поселение"
+    RuralSettlement = "Сельское поселение"
+    IntracityDistrict = "Внутригородской район"
+}
+
+enum InhabitedLocalityType {
+    City = "Город"
+    PopulatedPlace = "Населенный пункт"
+    DachaSettlement = "Дачный поселок"
+    RuralLocality = "Сельский поселок"
+    UrbanTypeSettlement = "Поселок городского типа"
+    WorkersSettlement = "Рабочий поселок"
+    ResortSettlement = "Курортный поселок"
+    TownSettlement = "Городской поселок"
+    Settlement = "Поселок"
+    Aal = "Аал"
+    Arban = "Арбан"
+    Aul = "Аул"
+    Khutor = "Выселки"
+    SmallTown = "Городок"
+    Zaimka = "Заимка"
+    Pochinok = "Починок"
+    Kishlak = "Кишлак"
+    RailwaySettlement = "Поселок при станции"
+}
+
+enum PlanningStructureType {
+    Rampart = "Вал"
+    Zone = "Зона (массив)"
+    Quarter = "Квартал"
+    Deposit = "Месторождение"
+    Microdistrict = "Микрорайон"
+    Embankment = "Набережная"
+    Island = "Остров"
+    Park = "Парк"
+    Port = "Порт"
+    District = "Район"
+    Garden = "Сад"
+    SquarePark = "Сквер"
+    Territory = "Территория"
+    Yurts = "Юрты"
+}
+
+enum RoadNetworkType {
+    Alley = "Аллея"
+    Boulevard = "Бульвар"
+    Highway = "Магистраль"
+    Lane = "Переулок"
+    Square = "Площадь"
+    Drive = "Проезд"
+    Avenue = "Проспект"
+    Passage = "Проулок"
+    RailwaySiding = "Разъезд"
+    Descent = "Спуск"
+    Tract = "Тракт"
+    CulDeSac = "Тупик"
+    Street = "Улица"
+    Motorway = "Шоссе"
+}
+
+enum AddressObjectType {
+    LandPlot = "Земельный участок"
+    Building = "Здание"
+    Structure = "Строение"
+    Construction = "Сооружение"
+}
+
+enum PremiseType {
+    Apartment = "Квартира"
+    Room = "Комната"
+    Office = "Офис"
+    Pavilion = "Павильон"
+    Premise = "Помещение"
+    WorkArea = "Рабочий участок"
+    Warehouse = "Склад"
+    SalesHall = "Торговый зал"
+    Workshop = "Цех"
+}
+
+enum ParkingSpaceType {
+    ParkingSpace = "Машино-место"
+    Garage = "Гараж"
+    GarageBox = "Гаражный бокс"
+}
+
+abstract class ValueObject<<TValueType>> {
+    + type: <TValueType>
+    + value: String
+}
+
+SubjectInfo *--> SubjectRfType
+SubjectInfo --|> ValueObject
+class SubjectInfo {
+    + type: SubjectRfType
+    + value: String
+}
+
+MunicipalityInfo *--> MunicipalityType
+MunicipalityInfo --|> ValueObject
+class MunicipalityInfo {
+    + type: MunicipalityType
+    + value: String
+}
+
+SettlementInfo *--> SettlementType
+SettlementInfo --|> ValueObject
+class SettlementInfo {
+    + type: SettlementType
+    + value: String
+}
+
+LocalityInfo *--> InhabitedLocalityType
+LocalityInfo --|> ValueObject
+class LocalityInfo {
+    + type: InhabitedLocalityType
+    + value: String
+}
+
+PlanningStructureInfo *--> PlanningStructureType
+PlanningStructureInfo --|> ValueObject
+class PlanningStructureInfo {
+    + type: PlanningStructureType
+    + value: String
+}
+
+RoadNetworkInfo *--> RoadNetworkType
+RoadNetworkInfo --|> ValueObject
+class RoadNetworkInfo {
+    + type: RoadNetworkType
+    + value: String
+}
+
+ParkingSpaceInfo *--> ParkingSpaceType
+ParkingSpaceInfo --|> ValueObject
+class ParkingSpaceInfo{
+    + parkingSpaceType: ParkingSpaceType
+    + parkingSpaceNumber: String
+}
+
+PremiseInfo *--> PremiseType
+PremiseInfo --|> ValueObject
+class PremiseInfo {
+    + type: PremiseType
+    + value: String
+}
+
+RussianAddress ..|> IEnumerable
+RussianAddress --|> PostalAddress
+RussianAddress o--> SubjectInfo
+RussianAddress o--> MunicipalityInfo
+RussianAddress o--> SettlementInfo
+RussianAddress o--> LocalityInfo
+RussianAddress o--> PlanningStructureInfo
+RussianAddress o--> RoadNetworkInfo
+RussianAddress o--> AddressObjectType
+RussianAddress o--> PremiseInfo
+RussianAddress o--> ParkingSpaceInfo
+class RussianAddress {
+    + index : String
+    
+    ' а) Страна (всегда заполнена)
+    + country : String = "Российская Федерация"
+    
+    ' б) Субъект РФ
+    + subject: SubjectInfo?
+    
+    ' в) Муниципальное образование
+    + municipality: MunicipalityInfo?
+    
+    ' г) Поселение или внутригородской район
+    + settlement: SettlementInfo?
+    
+    ' д) Населенный пункт
+    + locality: LocalityInfo?
+    
+    ' е) Элемент планировочной структуры
+    + planningStructure: PlanningStructureInfo?
+    
+    ' ж) Элемент улично-дорожной сети
+    + roadNetwork: RoadNetworkInfo?
+    
+    ' з) Объект адресации
+    + addressObjectType: AddressObjectType?
+    
+    ' ---- Поля для земельного участка ----
+    + landPlotNumber: String?
+    
+    ' ---- Поля для здания / строения / сооружения ----
+    + buildingNumber: String?
+    + buildingBlock: String?
+    + buildingStructure: String?
+    + buildingEstate: String?
+    
+    ' к) Помещение (внутри здания)
+    + premise: PremiseInfo?
+    
+    ' к) Машино-место
+    + parkingSpace: ParkingSpaceInfo?
+    
+    # GenerateFullAddress() : String
+}
+
+@enduml
